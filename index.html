@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Portal</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+            background: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 4px;
+            width: 100%;
+            max-width: 500px;
+        }
+
+        .form-container {
+            padding: 40px;
+        }
+
+        h2 {
+            color: #202124;
+            margin-bottom: 30px;
+            text-align: center;
+            font-size: 24px;
+            font-weight: 400;
+        }
+
+        .input-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            color: #5f6368;
+            font-size: 14px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #dadce0;
+            border-radius: 4px;
+            font-size: 14px;
+            transition: border 0.2s;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #1a73e8;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #1a73e8;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background: #1557b0;
+        }
+
+        .toggle-text {
+            text-align: center;
+            margin-top: 20px;
+            color: #5f6368;
+            font-size: 14px;
+        }
+
+        .toggle-link {
+            color: #1a73e8;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .toggle-link:hover {
+            text-decoration: underline;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .profile-container {
+            padding: 40px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .profile-header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .profile-pic {
+            width: 80px;
+            height: 80px;
+            background: #1a73e8;
+            border-radius: 50%;
+            margin: 0 auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            color: white;
+            font-weight: 500;
+        }
+
+        .profile-name {
+            font-size: 22px;
+            color: #202124;
+            margin-bottom: 5px;
+        }
+
+        .profile-id {
+            font-size: 13px;
+            color: #5f6368;
+        }
+
+        .profile-section {
+            margin-bottom: 25px;
+        }
+
+        .section-title {
+            font-size: 16px;
+            font-weight: 500;
+            color: #202124;
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        .info-label {
+            color: #5f6368;
+        }
+
+        .info-value {
+            color: #202124;
+            font-weight: 400;
+            text-align: right;
+        }
+
+        .logout-btn {
+            background: #d93025;
+        }
+
+        .logout-btn:hover {
+            background: #b31412;
+        }
+
+        .message {
+            padding: 10px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 13px;
+        }
+
+        .error {
+            background: #fce8e6;
+            color: #d93025;
+            border: 1px solid #d93025;
+        }
+
+        .success {
+            background: #e6f4ea;
+            color: #137333;
+            border: 1px solid #137333;
+        }
+
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div id="loginForm" class="form-container">
+            <h2>Sign in</h2>
+            <div id="loginMessage"></div>
+            <div class="input-group">
+                <label>Email</label>
+                <input type="email" id="loginEmail" placeholder="Enter your email">
+            </div>
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password" id="loginPassword" placeholder="Enter your password">
+            </div>
+            <button onclick="login()">Sign in</button>
+            <div class="toggle-text">
+                Don't have an account? <span class="toggle-link" onclick="showRegister()">Create account</span>
+            </div>
+        </div>
+
+        <div id="registerForm" class="form-container hidden">
+            <h2>Create your account</h2>
+            <div id="registerMessage"></div>
+            <div class="input-group">
+                <label>Full Name</label>
+                <input type="text" id="regName" placeholder="Enter full name">
+            </div>
+            <div class="two-col">
+                <div class="input-group">
+                    <label>Email</label>
+                    <input type="email" id="regEmail" placeholder="Email address">
+                </div>
+                <div class="input-group">
+                    <label>Password</label>
+                    <input type="password" id="regPassword" placeholder="Password">
+                </div>
+            </div>
+            <div class="two-col">
+                <div class="input-group">
+                    <label>Date of Birth</label>
+                    <input type="date" id="regDob">
+                </div>
+                <div class="input-group">
+                    <label>Gender</label>
+                    <select id="regGender">
+                        <option value="">Select</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+            </div>
+            <div class="input-group">
+                <label>Phone Number</label>
+                <input type="tel" id="regPhone" placeholder="10-digit mobile number">
+            </div>
+            <div class="two-col">
+                <div class="input-group">
+                    <label>Roll Number</label>
+                    <input type="text" id="regRoll" placeholder="Roll number">
+                </div>
+                <div class="input-group">
+                    <label>Admission Year</label>
+                    <input type="text" id="regAdmYear" placeholder="e.g., 2021">
+                </div>
+            </div>
+            <div class="two-col">
+                <div class="input-group">
+                    <label>Department</label>
+                    <select id="regDept">
+                        <option value="">Select</option>
+                        <option value="Computer Science">Computer Science</option>
+                        <option value="Information Technology">Information Technology</option>
+                        <option value="Mechanical Engineering">Mechanical Engineering</option>
+                        <option value="Electrical Engineering">Electrical Engineering</option>
+                        <option value="Civil Engineering">Civil Engineering</option>
+                        <option value="Electronics & Communication">Electronics & Communication</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>Current Year</label>
+                    <select id="regYear">
+                        <option value="">Select</option>
+                        <option value="1st Year">1st Year</option>
+                        <option value="2nd Year">2nd Year</option>
+                        <option value="3rd Year">3rd Year</option>
+                        <option value="4th Year">4th Year</option>
+                    </select>
+                </div>
+            </div>
+            <div class="two-col">
+                <div class="input-group">
+                    <label>Blood Group</label>
+                    <select id="regBlood">
+                        <option value="">Select</option>
+                        <option value="A+">A+</option>
+                        <option value="A-">A-</option>
+                        <option value="B+">B+</option>
+                        <option value="B-">B-</option>
+                        <option value="O+">O+</option>
+                        <option value="O-">O-</option>
+                        <option value="AB+">AB+</option>
+                        <option value="AB-">AB-</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>Semester</label>
+                    <select id="regSem">
+                        <option value="">Select</option>
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                        <option value="5">5</option>
+                        <option value="6">6</option>
+                        <option value="7">7</option>
+                        <option value="8">8</option>
+                    </select>
+                </div>
+            </div>
+            <div class="input-group">
+                <label>Father's Name</label>
+                <input type="text" id="regFather" placeholder="Father's full name">
+            </div>
+            <div class="input-group">
+                <label>Mother's Name</label>
+                <input type="text" id="regMother" placeholder="Mother's full name">
+            </div>
+            <div class="input-group">
+                <label>Guardian Phone</label>
+                <input type="tel" id="regGuardianPhone" placeholder="Guardian contact number">
+            </div>
+            <div class="input-group">
+                <label>Current Address</label>
+                <input type="text" id="regAddress" placeholder="Full address">
+            </div>
+            <div class="two-col">
+                <div class="input-group">
+                    <label>City</label>
+                    <input type="text" id="regCity" placeholder="City">
+                </div>
+                <div class="input-group">
+                    <label>State</label>
+                    <input type="text" id="regState" placeholder="State">
+                </div>
+            </div>
+            <div class="two-col">
+                <div class="input-group">
+                    <label>Pincode</label>
+                    <input type="text" id="regPincode" placeholder="6-digit pincode">
+                </div>
+                <div class="input-group">
+                    <label>Nationality</label>
+                    <input type="text" id="regNation" placeholder="Nationality">
+                </div>
+            </div>
+            <div class="two-col">
+                <div class="input-group">
+                    <label>Category</label>
+                    <select id="regCategory">
+                        <option value="">Select</option>
+                        <option value="General">General</option>
+                        <option value="OBC">OBC</option>
+                        <option value="SC">SC</option>
+                        <option value="ST">ST</option>
+                        <option value="EWS">EWS</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>Religion</label>
+                    <input type="text" id="regReligion" placeholder="Religion">
+                </div>
+            </div>
+            <div class="input-group">
+                <label>Aadhar Number</label>
+                <input type="text" id="regAadhar" placeholder="12-digit Aadhar number">
+            </div>
+            <div class="two-col">
+                <div class="input-group">
+                    <label>10th Percentage</label>
+                    <input type="text" id="reg10th" placeholder="e.g., 85.5">
+                </div>
+                <div class="input-group">
+                    <label>12th Percentage</label>
+                    <input type="text" id="reg12th" placeholder="e.g., 88.2">
+                </div>
+            </div>
+            <div class="input-group">
+                <label>Current CGPA</label>
+                <input type="text" id="regCgpa" placeholder="e.g., 8.5">
+            </div>
+            <div class="input-group">
+                <label>Hostel Status</label>
+                <select id="regHostel">
+                    <option value="">Select</option>
+                    <option value="Day Scholar">Day Scholar</option>
+                    <option value="Hosteller">Hosteller</option>
+                </select>
+            </div>
+            <button onclick="register()">Create Account</button>
+            <div class="toggle-text">
+                Already have an account? <span class="toggle-link" onclick="showLogin()">Sign in</span>
+            </div>
+        </div>
+
+        <div id="profilePage" class="profile-container hidden">
+            <div class="profile-header">
+                <div class="profile-pic" id="profilePic"></div>
+                <div class="profile-name" id="profileName"></div>
+                <div class="profile-id" id="profileRoll"></div>
+            </div>
+
+            <div class="profile-section">
+                <div class="section-title">Personal Information</div>
+                <div class="info-row">
+                    <span class="info-label">Email</span>
+                    <span class="info-value" id="profileEmail"></span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Date of Birth</span>
+                    <span class="info-value" id="profileDob"></span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Gender</span>
+                    <span class="info-value" id="profileGender"></span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Phone Number</span>
+                    <span class="info-value" id="profilePhone"></span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Blood Group</span>
+                    <span class="info-value" id="profileBlood"></span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Aadhar Number</span>
+                    <span class="info-value" id="profileAadhar"></span>
+                </div>
+            </div>
+
+            <div class="profile-section">
+                <div class="section-title">Academic Information</div>
+                <div class="info-row">
+                    <span class="info-label">Department</span>
+                    <span class="info-value" id="profileDept"></span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Current Year</span>
+                    <span class="info-value" id="profileYear"></span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Semester</span>
+                    <span class="info-value" id="profileSem"></span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Admission Year</span>
+                    <span class="info-value" id="profileAdmYear"></span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">10th Percentage</span>
+                    <span class="info-value" id="profile10th"></span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">12th Percentage</span>
+                    <span class="info-value" id="profile12th"></span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Current CGPA</span>
+                    <span class="info-value" id="profileCgpa"></span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Hostel Status</span>
+                    <span class="info-value" id="profileHostel"></span>
+                </div>
+            </div>
+
+            <div class="profile-section">
+                <div class="section-title">Family Information</div>
+                <div class="info-row">
+                    <span class="info-label">Father's Name</span>
+                    <span class="info-value" id="profileFather"></span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Mother's Name</span>
+                    <span class="info-value" id="profileMother"></span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Guardian Phone</span>
+                    <span class="info-value" id="profileGuardianPhone"></span>
+                </div>
+            </div>
+
+            <div class="profile-section">
+                <div class="section-title">Address & Other Details</div>
+                <div class="info-row">
+                    <span class="info-label">Address</span>
+                    <span class="info-value" id="profileAddress"></span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">City</span>
+                    <span class="info-value" id="profileCity"></span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">State</span>
+                    <span class="info-value" id="profileState"></span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Pincode</span>
+                    <span class="info-value" id="profilePincode"></span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Nationality</span>
+                    <span class="info-value" id="profileNation"></span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Category</span>
+                    <span class="info-value" id="profileCategory"></span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Religion</span>
+                    <span class="info-value" id="profileReligion"></span>
+                </div>
+            </div>
+
+            <button class="logout-btn" onclick="logout()">Sign out</button>
+        </div>
+    </div>
+
+    <script>
+        const users = {};
+
+        function showMessage(elementId, message, type) {
+            const messageEl = document.getElementById(elementId);
+            messageEl.innerHTML = `<div class="message ${type}">${message}</div>`;
+            setTimeout(() => {
+                messageEl.innerHTML = '';
+            }, 3000);
+        }
+
+        function showLogin() {
+            document.getElementById('loginForm').classList.remove('hidden');
+            document.getElementById('registerForm').classList.add('hidden');
+            document.getElementById('profilePage').classList.add('hidden');
+        }
+
+        function showRegister() {
+            document.getElementById('loginForm').classList.add('hidden');
+            document.getElementById('registerForm').classList.remove('hidden');
+            document.getElementById('profilePage').classList.add('hidden');
+        }
+
+        function register() {
+            const name = document.getElementById('regName').value.trim();
+            const email = document.getElementById('regEmail').value.trim();
+            const password = document.getElementById('regPassword').value;
+            const dob = document.getElementById('regDob').value;
+            const gender = document.getElementById('regGender').value;
+            const phone = document.getElementById('regPhone').value.trim();
+            const roll = document.getElementById('regRoll').value.trim();
+            const admYear = document.getElementById('regAdmYear').value.trim();
+            const dept = document.getElementById('regDept').value;
+            const year = document.getElementById('regYear').value;
+            const blood = document.getElementById('regBlood').value;
+            const sem = document.getElementById('regSem').value;
+            const father = document.getElementById('regFather').value.trim();
+            const mother = document.getElementById('regMother').value.trim();
+            const guardianPhone = document.getElementById('regGuardianPhone').value.trim();
+            const address = document.getElementById('regAddress').value.trim();
+            const city = document.getElementById('regCity').value.trim();
+            const state = document.getElementById('regState').value.trim();
+            const pincode = document.getElementById('regPincode').value.trim();
+            const nation = document.getElementById('regNation').value.trim();
+            const category = document.getElementById('regCategory').value;
+            const religion = document.getElementById('regReligion').value.trim();
+            const aadhar = document.getElementById('regAadhar').value.trim();
+            const tenth = document.getElementById('reg10th').value.trim();
+            const twelfth = document.getElementById('reg12th').value.trim();
+            const cgpa = document.getElementById('regCgpa').value.trim();
+            const hostel = document.getElementById('regHostel').value;
+
+            if (!name || !email || !password || !dob || !gender || !phone || !roll || !admYear || 
+                !dept || !year || !blood || !sem || !father || !mother || !guardianPhone || 
+                !address || !city || !state || !pincode || !nation || !category || !religion || 
+                !aadhar || !tenth || !twelfth || !cgpa || !hostel) {
+                showMessage('registerMessage', 'Please fill in all fields', 'error');
+                return;
+            }
+
+            if (users[email]) {
+                showMessage('registerMessage', 'Email already registered', 'error');
+                return;
+            }
+
+            users[email] = {
+                name, password, dob, gender, phone, roll, admYear, dept, year, blood, sem,
+                father, mother, guardianPhone, address, city, state, pincode, nation, 
+                category, religion, aadhar, tenth, twelfth, cgpa, hostel
+            };
+
+            showMessage('registerMessage', 'Account created successfully', 'success');
+            setTimeout(() => {
+                showLogin();
+            }, 1500);
+        }
+
+        function login() {
+            const email = document.getElementById('loginEmail').value.trim();
+            const password = document.getElementById('loginPassword').value;
+
+            if (!email || !password) {
+                showMessage('loginMessage', 'Please enter email and password', 'error');
+                return;
+            }
+
+            const user = users[email];
+            if (!user) {
+                showMessage('loginMessage', 'Email not registered', 'error');
+                return;
+            }
+
+            if (user.password !== password) {
+                showMessage('loginMessage', 'Incorrect password', 'error');
+                return;
+            }
+
+            document.getElementById('profilePic').textContent = user.name.charAt(0).toUpperCase();
+            document.getElementById('profileName').textContent = user.name;
+            document.getElementById('profileRoll').textContent = user.roll;
+            document.getElementById('profileEmail').textContent = email;
+            document.getElementById('profileDob').textContent = user.dob;
+            document.getElementById('profileGender').textContent = user.gender;
+            document.getElementById('profilePhone').textContent = user.phone;
+            document.getElementById('profileBlood').textContent = user.blood;
+            document.getElementById('profileAadhar').textContent = user.aadhar;
+            document.getElementById('profileDept').textContent = user.dept;
+            document.getElementById('profileYear').textContent = user.year;
+            document.getElementById('profileSem').textContent = user.sem;
+            document.getElementById('profileAdmYear').textContent = user.admYear;
+            document.getElementById('profile10th').textContent = user.tenth + '%';
+            document.getElementById('profile12th').textContent = user.twelfth + '%';
+            document.getElementById('profileCgpa').textContent = user.cgpa;
+            document.getElementById('profileHostel').textContent = user.hostel;
+            document.getElementById('profileFather').textContent = user.father;
+            document.getElementById('profileMother').textContent = user.mother;
+            document.getElementById('profileGuardianPhone').textContent = user.guardianPhone;
+            document.getElementById('profileAddress').textContent = user.address;
+            document.getElementById('profileCity').textContent = user.city;
+            document.getElementById('profileState').textContent = user.state;
+            document.getElementById('profilePincode').textContent = user.pincode;
+            document.getElementById('profileNation').textContent = user.nation;
+            document.getElementById('profileCategory').textContent = user.category;
+            document.getElementById('profileReligion').textContent = user.religion;
+
+            document.getElementById('loginForm').classList.add('hidden');
+            document.getElementById('profilePage').classList.remove('hidden');
+        }
+
+        function logout() {
+            document.getElementById('loginEmail').value = '';
+            document.getElementById('loginPassword').value = '';
+            showLogin();
+        }
+    </script>
+</body>
+</html>
